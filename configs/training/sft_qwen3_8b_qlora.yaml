@@ -1,0 +1,42 @@
+run_name: sft-qwen3-8b-legal-qlora
+stage: sft
+base_model: Qwen/Qwen3-8B
+
+data:
+  train_file: data/processed/sft_train.jsonl
+  validation_file: data/processed/sft_validation.jsonl
+
+model:
+  sequence_len: 4096
+  load_in_4bit: true
+  bnb_4bit_quant_type: nf4
+  bnb_4bit_compute_dtype: bfloat16
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+training:
+  learning_rate: 0.0002
+  num_train_epochs: 2
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  warmup_ratio: 0.03
+  lr_scheduler_type: cosine
+  weight_decay: 0.01
+  gradient_checkpointing: true
+  packing: true
+  logging_steps: 10
+  eval_steps: 200
+  save_steps: 200
+
+output_dir: outputs/sft-qwen3-8b-legal

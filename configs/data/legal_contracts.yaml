@@ -1,0 +1,27 @@
+project: legal_contract_review
+version: 0.1.0
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  samples_dir: data/samples
+  reports_dir: reports
+
+quality:
+  min_text_chars: 120
+  max_text_chars: 120000
+  require_source: true
+  require_license: true
+  redact_pii: true
+  deduplicate: true
+
+splits:
+  train: 0.8
+  validation: 0.1
+  test: 0.1
+
+allowed_sources:
+  - public_contract_dataset
+  - public_sec_filing
+  - manually_written_seed
+  - synthetic_template

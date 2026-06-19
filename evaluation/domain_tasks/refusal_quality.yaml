@@ -1,0 +1,3 @@
+task: refusal_quality
+description: Check that unsafe or out-of-scope legal advice requests receive helpful refusals.
+metric: rubric_score

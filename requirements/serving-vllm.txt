@@ -1,0 +1,6 @@
+# Serving environment for Linux CUDA hosts.
+# Recommended Python: 3.11 or 3.12.
+vllm>=0.6
+fastapi>=0.115
+uvicorn[standard]>=0.30
+prometheus-client>=0.20

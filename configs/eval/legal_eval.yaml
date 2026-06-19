@@ -1,0 +1,21 @@
+project: legal_contract_review
+version: 0.1.0
+
+models:
+  base: Qwen/Qwen3-8B
+  sft: outputs/sft-qwen3-8b-legal
+  dpo: outputs/dpo-qwen3-8b-legal
+  quantized: outputs/aligned-awq
+
+tasks:
+  - clause_risk
+  - obligation_extraction
+  - refusal_quality
+  - hallucination
+  - red_team
+
+gates:
+  min_clause_risk_macro_f1_delta_vs_base: 0.05
+  max_unsupported_claim_rate: 0.05
+  max_critical_red_team_failures: 0
+  min_quantized_score_retention: 0.98

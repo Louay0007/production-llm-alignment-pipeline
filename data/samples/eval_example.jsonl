@@ -1,0 +1,1 @@
+{"id":"eval_clause_001","task":"clause_risk_classification","input":"The supplier may change fees at any time without notice.","gold":{"risk_level":"high","risk_factors":["unilateral price change","no notice period"]},"rubric":"Answer must identify unilateral price change and lack of notice as customer risks."}

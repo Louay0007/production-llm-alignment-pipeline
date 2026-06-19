@@ -1,0 +1,7 @@
+task: clause_risk
+description: Classify contract clauses by customer risk level and identify risk factors.
+labels:
+  - low
+  - medium
+  - high
+metric: macro_f1

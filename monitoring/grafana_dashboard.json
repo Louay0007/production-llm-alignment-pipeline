@@ -1,0 +1,289 @@
+{
+    "schemaVersion":  39,
+    "templating":  {
+                       "list":  [
+                                    {
+                                        "current":  {
+                                                        "text":  "All",
+                                                        "value":  "$__all"
+                                                    },
+                                        "name":  "job",
+                                        "includeAll":  true,
+                                        "datasource":  "Prometheus",
+                                        "type":  "query",
+                                        "query":  "label_values(legal_contract_review_requests_total, job)"
+                                    }
+                                ]
+                   },
+    "version":  2,
+    "panels":  [
+                   {
+                       "id":  1,
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "reqps",
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  5,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  20,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           }
+                                                        }
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  6,
+                                       "h":  4,
+                                       "x":  0
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "requests/sec",
+                                           "expr":  "sum(rate(legal_contract_review_requests_total[5m]))"
+                                       }
+                                   ],
+                       "datasource":  "Prometheus",
+                       "type":  "stat",
+                       "title":  "Gateway request rate"
+                   },
+                   {
+                       "id":  2,
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "ms",
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  500,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  1000,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           }
+                                                        }
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  6,
+                                       "h":  4,
+                                       "x":  6
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "p95",
+                                           "expr":  "histogram_quantile(0.95, sum(rate(legal_contract_review_latency_ms_bucket[5m])) by (le))"
+                                       }
+                                   ],
+                       "datasource":  "Prometheus",
+                       "type":  "stat",
+                       "title":  "P95 latency"
+                   },
+                   {
+                       "id":  3,
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "percentunit",
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  0.01,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  0.05,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           }
+                                                        }
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  6,
+                                       "h":  4,
+                                       "x":  12
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "errors",
+                                           "expr":  "sum(rate(legal_contract_review_errors_total[5m])) / clamp_min(sum(rate(legal_contract_review_requests_total[5m])), 1)"
+                                       }
+                                   ],
+                       "datasource":  "Prometheus",
+                       "type":  "stat",
+                       "title":  "Error rate"
+                   },
+                   {
+                       "id":  4,
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "percentunit",
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  0.3,
+                                                                                                 "color":  "yellow"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  0.6,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           }
+                                                        }
+                                       },
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  6,
+                                       "h":  4,
+                                       "x":  18
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "refusals",
+                                           "expr":  "sum(rate(legal_contract_review_refusals_total[5m])) / clamp_min(sum(rate(legal_contract_review_requests_total[5m])), 1)"
+                                       }
+                                   ],
+                       "datasource":  "Prometheus",
+                       "type":  "stat",
+                       "title":  "Safety refusal rate"
+                   },
+                   {
+                       "id":  5,
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "reqps"
+                                                        }
+                                       },
+                       "gridPos":  {
+                                       "y":  4,
+                                       "w":  12,
+                                       "h":  8,
+                                       "x":  0
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "requests/sec",
+                                           "expr":  "sum(rate(legal_contract_review_requests_total[5m]))"
+                                       }
+                                   ],
+                       "datasource":  "Prometheus",
+                       "type":  "timeseries",
+                       "title":  "Request volume"
+                   },
+                   {
+                       "id":  6,
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "ms"
+                                                        }
+                                       },
+                       "gridPos":  {
+                                       "y":  4,
+                                       "w":  12,
+                                       "h":  8,
+                                       "x":  12
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "p50",
+                                           "expr":  "histogram_quantile(0.50, sum(rate(legal_contract_review_latency_ms_bucket[5m])) by (le))"
+                                       },
+                                       {
+                                           "legendFormat":  "p95",
+                                           "expr":  "histogram_quantile(0.95, sum(rate(legal_contract_review_latency_ms_bucket[5m])) by (le))"
+                                       },
+                                       {
+                                           "legendFormat":  "p99",
+                                           "expr":  "histogram_quantile(0.99, sum(rate(legal_contract_review_latency_ms_bucket[5m])) by (le))"
+                                       }
+                                   ],
+                       "datasource":  "Prometheus",
+                       "type":  "timeseries",
+                       "title":  "Latency percentiles"
+                   },
+                   {
+                       "id":  7,
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "unit":  "short"
+                                                        }
+                                       },
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  12,
+                                       "h":  8,
+                                       "x":  0
+                                   },
+                       "targets":  [
+                                       {
+                                           "legendFormat":  "errors/sec",
+                                           "expr":  "sum(rate(legal_contract_review_errors_total[5m]))"
+                                       },
+                                       {
+                                           "legendFormat":  "refusals/sec",
+                                           "expr":  "sum(rate(legal_contract_review_refusals_total[5m]))"
+                                       }
+                                   ],
+                       "datasource":  "Prometheus",
+                       "type":  "timeseries",
+                       "title":  "Errors and refusals"
+                   },
+                   {
+                       "gridPos":  {
+                                       "y":  12,
+                                       "w":  12,
+                                       "h":  8,
+                                       "x":  12
+                                   },
+                       "title":  "Operator actions",
+                       "id":  8,
+                       "type":  "text",
+                       "options":  {
+                                       "content":  "### What to check\\n\\n- High error rate: inspect gateway logs and bad request payloads.\\n- High p95 latency: check vLLM saturation, context length, and GPU memory.\\n- High refusal rate: review prompt mix and red-team/safety triggers.\\n- Quality regression: rerun python -m evaluation.run_eval --config configs/eval/legal_eval.yaml.",
+                                       "mode":  "markdown"
+                                   }
+                   }
+               ],
+    "tags":  [
+                 "llmops",
+                 "legal",
+                 "gateway"
+             ],
+    "time":  {
+                 "to":  "now",
+                 "from":  "now-6h"
+             },
+    "refresh":  "30s",
+    "title":  "Legal Contract Review LLM Gateway",
+    "uid":  "legal-contract-review-llm"
+}

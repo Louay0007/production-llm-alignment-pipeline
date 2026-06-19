@@ -1,0 +1,24 @@
+run_name: dpo-qwen3-8b-legal-qlora
+stage: dpo
+model_name_or_path: outputs/sft-qwen3-8b-legal
+ref_model: null
+
+data:
+  train_file: data/processed/preferences_train.jsonl
+  validation_file: data/processed/preferences_validation.jsonl
+
+training:
+  beta: 0.1
+  loss_type: sigmoid
+  learning_rate: 0.0000005
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  max_prompt_length: 1024
+  max_length: 4096
+  warmup_ratio: 0.1
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 100
+
+output_dir: outputs/dpo-qwen3-8b-legal

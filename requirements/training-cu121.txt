@@ -1,0 +1,13 @@
+# GPU training environment for Linux/WSL2 or cloud CUDA hosts.
+# Recommended Python: 3.11 or 3.12. Do not use Python 3.14 for this stack yet.
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch>=2.4
+transformers>=4.44
+datasets>=2.20
+accelerate>=0.34
+peft>=0.12
+trl>=0.10
+bitsandbytes>=0.43
+wandb>=0.17
+mlflow>=2.15
+pyyaml>=6.0

@@ -1,0 +1,3 @@
+task: obligation_extraction
+description: Extract parties, obligations, dates, notice periods, and termination rights.
+metric: span_f1
